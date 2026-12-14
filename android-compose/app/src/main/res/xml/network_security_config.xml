@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- The bridge's plain-HTTP lines (ADB loopback, LAN, tailnet by IP)
+         are user-configured hosts on trusted networks, exactly as the
+         previous client reached them. The public line is HTTPS with
+         leaf-certificate pinning and is unaffected by this setting;
+         every request still carries HMAC signatures. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

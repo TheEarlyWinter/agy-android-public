@@ -1,0 +1,25 @@
+# 线路 4 · 小鸡侧 frps
+#
+# 关键点：proxyBindAddr 绑 127.0.0.1，穿透回来的 18766 只对本机 Caddy 可见，
+# 公网 IP:18766 打不开。
+
+bindAddr = "0.0.0.0"
+bindPort = 7000
+
+auth.method = "token"
+auth.token = "换成与 frpc.toml 相同的随机串"
+
+# 只允许本机反代访问穿透端口
+proxyBindAddr = "127.0.0.1"
+
+# 传输加密（frpc 里也要开 tls）
+transport.tls.force = true
+
+# 日志
+log.to = "/var/log/frps.log"
+log.level = "info"
+log.maxDays = 7
+
+# 简单限额，防止被当成公共隧道
+maxPortsPerClient = 4
+allowPorts = [{ start = 18766, end = 18766 }]

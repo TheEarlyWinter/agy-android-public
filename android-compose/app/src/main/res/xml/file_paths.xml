@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="shared" path="shared/" />
+    <!-- v1.5.0 camera capture: the system camera app fills a file we own. -->
+    <cache-path name="camera" path="camera/" />
+</paths>

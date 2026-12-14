@@ -1,0 +1,63 @@
+# 线路 4 · 小鸡侧 Caddy（自动 HTTPS + WSS 反代）
+#
+# 装好 Caddy 后把本文件放到 /etc/caddy/Caddyfile，`systemctl reload caddy`。
+# 把 agy.example.com 换成你解析到小鸡的域名（A 记录，关掉 Cloudflare 橙云，
+# 否则 WSS 会被 CF 缓冲）。
+#
+# 只用官方标准 Caddy 的指令：不带 rate_limit（那是 caddy-ratelimit 插件，
+# 官方发行版装不了，写进来 Caddy 会直接拒绝启动）。限流放在 frp 和防火墙：
+#   * frps.toml 的 maxPortsPerClient / allowPorts 已经把可开端口限死；
+#   * 小鸡上 `ufw limit <端口>/tcp`，或改用 deploy/vps-tunnel/nginx.conf，
+#     那份用的是 Nginx 自带的 limit_req_zone（零第三方模块）。
+# 要按 IP 限速又非用 Caddy 不可，就装 caddy-ratelimit 插件再把它加回来。
+
+agy.example.com {
+	# 上传附图上限 20MB（服务端自己也限 15MB，这里是外层护栏）
+	request_body {
+		max_size 20MB
+	}
+
+	reverse_proxy 127.0.0.1:18766 {
+		# 关键：不缓冲，token 才能一条条流出来
+		flush_interval -1
+
+		# WebSocket 升级头 Caddy 默认就透传，这里写明意图，免得以后有人
+		# 以为是要自己配的。
+		header_up Upgrade {http.request.header.Upgrade}
+		header_up Connection {http.request.header.Connection}
+
+		# 长连接不要被默认超时掐断；25s 心跳由客户端负责。
+		# 只留标准 Caddy 认识的子指令（v2 的 http transport 没有
+		# read_timeout/write_timeout，那是 v1 的写法；v2.7+ 用
+		# stream_timeout，默认 0 已经是"不超时"）。
+		transport http {
+			dial_timeout 5s
+		}
+	}
+
+	encode zstd gzip
+	log {
+		output file /var/log/caddy/agy.log
+		level INFO
+	}
+}
+
+# --- 无域名时（二期公网 NAT 方案）------------------------------------------
+# 自签 ECC 证书 + 手机端 SHA-256 指纹 Pinning 时，站点地址写成公网高位
+# 端口，证书用 tls 指令直接指过去（Caddy 就不会再去要 Let's Encrypt）：
+#
+# :30443 {
+# 	tls /etc/caddy/agy-leaf.crt /etc/caddy/agy-leaf.key
+# 	request_body {
+# 		max_size 20MB
+# 	}
+# 	reverse_proxy 127.0.0.1:18766 {
+# 		flush_interval -1
+# 		transport http {
+# 			dial_timeout 5s
+# 		}
+# 	}
+# }
+#
+# 证书的叶子指纹（手机里 fp 那一栏）：
+#   openssl x509 -in /etc/caddy/agy-leaf.crt -outform der | sha256sum

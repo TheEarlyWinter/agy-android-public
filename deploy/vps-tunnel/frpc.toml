@@ -1,0 +1,36 @@
+# 线路 4 · 公网小鸡穿透（frp 客户端，跑在 Windows 宿主机）
+#
+# 拓扑： 手机 --HTTPS/WSS--> 小鸡 Caddy(443) --HTTP--> 小鸡 127.0.0.1:18766
+#                          ↑ frps:7000  <--frpc--  本机 127.0.0.1:18766 (agy-bridge)
+#
+# 小鸡上只需要开 7000（frp 控制/数据）+ 443（Caddy）。18766 在小鸡上只绑 127.0.0.1，
+# 公网永远看不到裸端口。
+#
+# 用法：
+#   .\frpc.exe -c deploy\vps-tunnel\frpc.toml
+# 把 serverAddr / auth.token 换成你自己的。
+
+serverAddr = "你的小鸡公网IP或域名"
+serverPort = 7000
+
+# 与 frps.toml 的 auth.token 一致；用 openssl rand -hex 24 生成
+auth.method = "token"
+auth.token = "换成一段随机串"
+
+# 断线自动重连、心跳保活（WS 流式依赖长连接）
+transport.protocol = "tcp"
+# 性能调优：tcpMux 复用一条物理连接跑多路逻辑流，开 poolCount=4 做连接池；
+# 压缩已在桥接层做（gzip），frp 层保持明文搬运，不要再叠一层压缩。
+transport.tcpMux = true
+transport.poolCount = 4
+transport.heartbeatInterval = 20
+transport.heartbeatTimeout = 90
+transport.tls.enable = true
+transport.tls.serverName = "你的小鸡域名"
+
+[[proxies]]
+name = "agy-bridge"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 18766
+remotePort = 18766   # 只在小鸡 127.0.0.1 上监听，见 frps.toml 的 proxyBindAddr

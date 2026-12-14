@@ -1,0 +1,63 @@
+# build output
+/build/
+/dist/
+*.exe
+*.apk
+*.aab
+*.apk.partial
+*.so
+*.dll
+*.dylib
+
+# keys, credentials, pairing material
+*.jks
+*.keystore
+*.pem
+*.key
+*.crt
+# local-only material: real tunnel config (frpc.local.toml), real host/port,
+# frp auth token, device identities. Tracked templates stay placeholders.
+*.local.*
+device_secret*
+pairing-token*
+secrets/
+.env
+.env.*
+
+# runtime state
+/logs/
+*.log
+/run/
+/tmp/
+/tmp-*/
+/.cache/
+
+# go
+/vendor/
+go.work.sum
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# local scratch artifacts
+/.smoke.png
+/.emulator.log
+/.android-build-smoke.log
+
+# android-compose (phase 7 Kotlin/Compose): build output, local SDK path,
+# and the local release signing material — never commit keys or passwords
+/android-compose/.gradle/
+/android-compose/.kotlin/
+android-compose/**/build/
+android-compose/local.properties
+android-compose/keystore.properties
+/android-compose/*.jks
+
+# bridge runtime state (devices, pending approvals, uploads, logs)
+/bridge/.state/
+/bridge/.state2/
+/bridge/state/
+/state/
