@@ -36,6 +36,20 @@
 
 ---
 
+## 实机截图
+
+> 以下为 Android 实机截图（演示开启了「奶霜日间」主题、输入岛猫耳与自定义助手昵称；开源版默认助手名为 `AGY`，主题、昵称、首页大头照与对话头像均可在设置中自由切换）。
+
+| 伴侣主屏 & 挂载电脑技能 | 原生 LaTeX 公式 & 思考折叠 | 工具调用 & 扩展菜单 |
+|---|---|---|
+| <img src="docs/screenshots/01-home-quick-ask.png" width="220" alt="伴侣主屏与电脑技能"> | <img src="docs/screenshots/02-chat-latex.png" width="220" alt="原生LaTeX公式渲染"> | <img src="docs/screenshots/03-chat-tools-menu.png" width="220" alt="工具调用与扩展菜单"> |
+
+| 消息操作（纯文本 / 长图 / 导出） | 精美长图预览（支持分页与公式） | 设置页 & 双头像独立配置 |
+|---|---|---|
+| <img src="docs/screenshots/04-message-actions.png" width="220" alt="消息操作单"> | <img src="docs/screenshots/05-long-image-preview.png" width="220" alt="精美长图预览"> | <img src="docs/screenshots/06-settings-dual-avatar.png" width="220" alt="双头像独立设置"> |
+
+---
+
 ## 5 分钟快速上手
 
 > **懒人推荐（交给 AI Agent 自动部署）**：如果你电脑上正在用 Antigravity / Claude Code / Codex / Cursor 等 AI Agent，不用自己敲命令，直接把下面这句话发给它即可全自动完成环境检查、下载校验、打通线路与配对（完整 Agent 操作手册与安全红线见 [**`deploy/AGENT_DEPLOY.md`**](deploy/AGENT_DEPLOY.md)）：
