@@ -10,7 +10,7 @@
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 <p align="center">
-  <img src="docs/assets/brand-preview.png" width="760" alt="AGY Android 开源版应用图标与四帧默认伴侣头像预览">
+  <img src="docs/assets/brand-preview-v160.png" width="760" alt="AGY Android 开源版应用图标与四帧默认伴侣头像预览">
 </p>
 
 ---
