@@ -38,6 +38,12 @@
 
 ## 5 分钟快速上手
 
+> **懒人推荐（交给 AI Agent 自动部署）**：如果你电脑上正在用 Antigravity / Claude Code / Codex / Cursor 等 AI Agent，不用自己敲命令，直接把下面这句话发给它即可全自动完成环境检查、下载校验、打通线路与配对（完整 Agent 操作手册与安全红线见 [**`deploy/AGENT_DEPLOY.md`**](deploy/AGENT_DEPLOY.md)）：
+>
+> ```text
+> 请阅读 https://github.com/TheEarlyWinter/agy-android-public/blob/main/deploy/AGENT_DEPLOY.md 并严格按其中的步骤与红线，帮我在这台电脑上部署 agy-bridge 并完成手机配对。
+> ```
+
 ### 1. 下载预编译发行包（推荐）
 
 直接前往 [Releases](https://github.com/TheEarlyWinter/agy-android-public/releases) 下载对应版本：
